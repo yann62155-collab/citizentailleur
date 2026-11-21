@@ -1,0 +1,34 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "citizentailleur"
+version = "1.0.0"
+displayName = "Citizen Tailleur"
+authors = "Ishawakiii"
+description = '''
+Tailleur du serveur RP Citizen : veste, pull, tee-shirt, pantalon, cagoule et masque
+portés par-dessus le skin. On se change dans les zones de tailleur (délimitées avec WorldEdit).
+'''
+
+[[dependencies.citizentailleur]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.215,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.citizentailleur]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.citizentailleur]]
+modId = "worldedit"
+type = "optional"
+versionRange = "[7,)"
+ordering = "NONE"
+side = "SERVER"
