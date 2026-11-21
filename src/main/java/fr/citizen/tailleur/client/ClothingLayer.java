@@ -35,8 +35,8 @@ public class ClothingLayer extends RenderLayer<AbstractClientPlayer, PlayerModel
         }
     }
 
-    private static ResourceLocation texture(Garment g, String fabric) {
-        return TEXTURES.computeIfAbsent(g.id + "_" + fabric, k -> CitizenTailleur.id(Wardrobe.texturePath(g, fabric)));
+    private static ResourceLocation texture(Garment g, String variant) {
+        return TEXTURES.computeIfAbsent(g.id + "_" + variant, k -> CitizenTailleur.id(Wardrobe.texturePath(g, variant)));
     }
 
     @Override
@@ -53,8 +53,8 @@ public class ClothingLayer extends RenderLayer<AbstractClientPlayer, PlayerModel
 
         int overlay = LivingEntityRenderer.getOverlayCoords(player, 0.0F);
         for (Garment g : Garment.values()) {
-            String fabric = outfit.get(g);
-            if (fabric == null || Wardrobe.fabric(fabric) == null) continue;
+            String variant = Wardrobe.normalize(outfit.get(g));
+            if (variant == null) continue;
 
             PlayerModel<AbstractClientPlayer> model = models.get(g);
             getParentModel().copyPropertiesTo(model);
@@ -66,7 +66,7 @@ public class ClothingLayer extends RenderLayer<AbstractClientPlayer, PlayerModel
             model.rightLeg.visible = g.legs;
             model.leftLeg.visible = g.legs;
 
-            VertexConsumer vc = buffer.getBuffer(RenderType.entityCutoutNoCull(texture(g, fabric)));
+            VertexConsumer vc = buffer.getBuffer(RenderType.entityCutoutNoCull(texture(g, variant)));
             model.renderToBuffer(poseStack, vc, packedLight, overlay, -1);
         }
     }
