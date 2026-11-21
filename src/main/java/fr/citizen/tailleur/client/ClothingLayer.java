@@ -2,10 +2,10 @@ package fr.citizen.tailleur.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import fr.citizen.tailleur.CitizenTailleur;
 import fr.citizen.tailleur.Garment;
 import fr.citizen.tailleur.Outfit;
 import fr.citizen.tailleur.Wardrobe;
+import fr.citizen.tailleur.paint.ClothingStyles;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.EntityModelSet;
@@ -15,16 +15,11 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.resources.ResourceLocation;
 
 import java.util.EnumMap;
-import java.util.HashMap;
-import java.util.Map;
 
 /** Dessine les vêtements par-dessus le skin (et par-dessous l'armure). */
 public class ClothingLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
-    private static final Map<String, ResourceLocation> TEXTURES = new HashMap<>();
-
     private final EnumMap<Garment, PlayerModel<AbstractClientPlayer>> models = new EnumMap<>(Garment.class);
 
     public ClothingLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent,
@@ -33,10 +28,6 @@ public class ClothingLayer extends RenderLayer<AbstractClientPlayer, PlayerModel
         for (Garment g : Garment.values()) {
             models.put(g, new PlayerModel<>(modelSet.bakeLayer(ClothingModels.layer(g, slim)), slim));
         }
-    }
-
-    private static ResourceLocation texture(Garment g, String variant) {
-        return TEXTURES.computeIfAbsent(g.id + "_" + variant, k -> CitizenTailleur.id(Wardrobe.texturePath(g, variant)));
     }
 
     @Override
@@ -53,20 +44,21 @@ public class ClothingLayer extends RenderLayer<AbstractClientPlayer, PlayerModel
 
         int overlay = LivingEntityRenderer.getOverlayCoords(player, 0.0F);
         for (Garment g : Garment.values()) {
-            String variant = Wardrobe.normalize(outfit.get(g));
-            if (variant == null) continue;
+            Wardrobe.Variant v = Wardrobe.parse(g, outfit.get(g));
+            if (v == null) continue;
+            ClothingStyles.Style st = v.style();
 
             PlayerModel<AbstractClientPlayer> model = models.get(g);
             getParentModel().copyPropertiesTo(model);
             model.setAllVisible(false);
-            model.head.visible = g.head;
-            model.body.visible = g.body;
-            model.rightArm.visible = g.arms;
-            model.leftArm.visible = g.arms;
-            model.rightLeg.visible = g.legs;
-            model.leftLeg.visible = g.legs;
+            model.head.visible = st.head();
+            model.body.visible = st.body();
+            model.rightArm.visible = st.arms();
+            model.leftArm.visible = st.arms();
+            model.rightLeg.visible = st.legs();
+            model.leftLeg.visible = st.legs();
 
-            VertexConsumer vc = buffer.getBuffer(RenderType.entityCutoutNoCull(texture(g, variant)));
+            VertexConsumer vc = buffer.getBuffer(RenderType.entityCutoutNoCull(ClothingTextures.get(g, v)));
             model.renderToBuffer(poseStack, vc, packedLight, overlay, -1);
         }
     }

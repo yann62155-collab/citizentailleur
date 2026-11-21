@@ -8,7 +8,7 @@ import net.minecraft.network.codec.StreamCodec;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Tenue d'un joueur : pièce (id) → variante "couleur_motif". Une pièce absente = pas portée. */
+/** Tenue d'un joueur : pièce (id) → variante "style_couleur_motif". Une pièce absente = pas portée. */
 public record Outfit(Map<String, String> pieces) {
     public static final Outfit EMPTY = new Outfit(Map.of());
 
@@ -43,8 +43,9 @@ public record Outfit(Map<String, String> pieces) {
     public Outfit sanitized() {
         Map<String, String> m = new HashMap<>();
         pieces.forEach((k, v) -> {
-            String variant = Wardrobe.normalize(v);
-            if (Garment.byId(k) != null && variant != null) m.put(k, variant);
+            Garment g = Garment.byId(k);
+            String variant = g == null ? null : Wardrobe.normalize(g, v);
+            if (variant != null) m.put(k, variant);
         });
         return new Outfit(m);
     }
