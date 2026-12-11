@@ -22,7 +22,7 @@ Les textures sont dessinées par le jeu au premier affichage (pas de PNG fixes) 
 - Epic Fight est une dépendance **facultative** : CitizenTailleur fonctionne toujours sans Epic Fight.
 - Quand Epic Fight est présent, CitizenTailleur ajoute un calque de vêtements au renderer animé du joueur.
 - Les vêtements sont dessinés en suivant les matrices d'animation de l'armature Epic Fight (tête, torse, épaules et cuisses), pour éviter le rendu figé du renderer vanilla.
-- La compatibilité cible Epic Fight **21.14.1** sur Minecraft 1.21.1 / NeoForge 21.1.215.
+- La compatibilité cible Epic Fight **21.14.4 ou supérieur** sur Minecraft 1.21.1 / NeoForge 21.1.215.
 - Le mode normal de CitizenTailleur reste disponible sans Epic Fight.
 
 ## Fonctionnement en jeu
@@ -55,4 +55,4 @@ Hors zone, la touche K ne fait rien, et le serveur refuse tout changement (sauf 
 
 ### Compatibilité Epic Fight
 
-Pour Minecraft 1.21.1 / NeoForge 21.1.215, la compilation utilise l'API Epic Fight `21.14.1` (`maven.modrinth:vu3NZ5Ma:x070gTVk`). Les vêtements sont rendus sur les articulations animées du joueur.
+Pour Minecraft 1.21.1 / NeoForge 21.1.215, la compilation utilise l'API Epic Fight `21.14.4` (`maven.modrinth:vu3NZ5Ma:b0CMn91B`). Les vêtements sont rendus sur les articulations animées du joueur.
