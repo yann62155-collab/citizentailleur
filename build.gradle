@@ -27,10 +27,8 @@ repositories {
 }
 
 dependencies {
-    // Le JAR principal fournit les classes internes utilisées par le rendu.
-    // Le JAR API complémentaire est téléchargé par le workflow (non publié comme classifier Maven).
+    // Epic Fight 21.17.3.1 (Minecraft 1.21.1) expose les hooks de rendu nécessaires.
     compileOnly "maven.modrinth:vu3NZ5Ma:${epicfight_version}"
-    compileOnly files('libs/epicfight-api.jar')
 }
 
 neoForge {
