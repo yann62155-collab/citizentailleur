@@ -27,7 +27,7 @@ repositories {
 }
 
 dependencies {
-    // Epic Fight 21.17.3.1 (Minecraft 1.21.1) expose les hooks de rendu nécessaires.
+    // Epic Fight 21.13.5 (Minecraft 1.21.1) fournit l'API de rendu compatible avec la version du serveur.
     compileOnly "maven.modrinth:vu3NZ5Ma:${epicfight_version}"
 }
 
