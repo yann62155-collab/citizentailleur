@@ -28,7 +28,7 @@ repositories {
 
 dependencies {
     // API Epic Fight facultative : aucune dépendance au lancement si le mod est absent.
-    compileOnly "maven.modrinth:vu3NZ5Ma:${epicfight_version}"
+    compileOnly "maven.modrinth:vu3NZ5Ma:${epicfight_version}:api"
 }
 
 neoForge {
