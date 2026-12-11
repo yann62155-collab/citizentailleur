@@ -4,12 +4,12 @@ license = "All Rights Reserved"
 
 [[mods]]
 modId = "citizentailleur"
-version = "1.1.0"
+version = "1.2.0"
 displayName = "Citizen Tailleur"
 authors = "Ishawakiii"
 description = '''
-Tailleur du serveur RP Citizen : veste, pull, tee-shirt, pantalon, cagoule et masque
-portés par-dessus le skin. On se change dans les zones de tailleur (délimitées avec WorldEdit).
+Tailleur du serveur RP Citizen : vêtements par-dessus le skin, garde-robe, zones de tailleur
+et compatibilité de rendu animée avec Epic Fight (facultatif).
 '''
 
 [[dependencies.citizentailleur]]
@@ -32,3 +32,10 @@ type = "optional"
 versionRange = "[7,)"
 ordering = "NONE"
 side = "SERVER"
+
+[[dependencies.citizentailleur]]
+modId = "epicfight"
+type = "optional"
+versionRange = "[21.0,)"
+ordering = "AFTER"
+side = "BOTH"
