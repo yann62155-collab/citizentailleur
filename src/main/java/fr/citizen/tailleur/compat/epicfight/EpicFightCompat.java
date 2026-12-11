@@ -19,9 +19,8 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.neoforged.fml.javafmlmod.FMLJavaModLoadingContext;
-import fr.citizen.tailleur.CitizenTailleur;
-import yesman.epicfight.api.neoevent.PatchedRenderersEvent;
+import yesman.epicfight.api.client.event.EpicFightClientEventHooks;
+import yesman.epicfight.api.client.event.types.registry.RegisterPatchedRenderersEvent;
 import yesman.epicfight.api.utils.math.MathUtils;
 import yesman.epicfight.api.utils.math.OpenMatrix4f;
 import yesman.epicfight.client.renderer.LayerRenderer;
@@ -40,11 +39,11 @@ public final class EpicFightCompat {
     private EpicFightCompat() {}
 
     public static void register() {
-        FMLJavaModLoadingContext.get().getModEventBus().addListener(EpicFightCompat::modifyPlayerRenderer);
+        EpicFightClientEventHooks.Registry.MODIFY_PATCHED_ENTITY.registerEvent(EpicFightCompat::modifyPlayerRenderer);
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})
-    public static void modifyPlayerRenderer(PatchedRenderersEvent.Modify event) {
+    public static void modifyPlayerRenderer(RegisterPatchedRenderersEvent.ModifyEntity event) {
         var renderer = event.get(EntityType.PLAYER);
         if (renderer instanceof LayerRenderer layerRenderer) {
             layerRenderer.addCustomLayer(new AnimatedClothingLayer());
