@@ -17,6 +17,14 @@ Les joueurs portent des vêtements **par-dessus leur skin**, sur 8 emplacements,
 Chaque modèle existe en 14 couleurs × 6 motifs (uni, rayé, carreaux, brodé, usé, bicolore) : **4 620 combinaisons**.
 Les textures sont dessinées par le jeu au premier affichage (pas de PNG fixes) : le .jar reste léger.
 
+## Compatibilité Epic Fight (1.21.1)
+
+- Epic Fight est une dépendance **facultative** : CitizenTailleur fonctionne toujours sans Epic Fight.
+- Quand Epic Fight est présent, CitizenTailleur ajoute un calque de vêtements au renderer animé du joueur.
+- Les vêtements sont dessinés en suivant les matrices d'animation de l'armature Epic Fight (tête, torse, épaules et cuisses), pour éviter le rendu figé du renderer vanilla.
+- La compatibilité cible Epic Fight **21.14.1** sur Minecraft 1.21.1 / NeoForge 21.1.215.
+- Le mode normal de CitizenTailleur reste disponible sans Epic Fight.
+
 ## Fonctionnement en jeu
 1. Un admin délimite une boutique de tailleur avec **WorldEdit** (`//pos1`, `//pos2` ou la hache en bois).
 2. Il tape `/tailleur zone creer <nom>` : la zone est enregistrée.
@@ -39,6 +47,7 @@ Hors zone, la touche K ne fait rien, et le serveur refuse tout changement (sauf 
 - Pas de nouvel item ni bloc : aucun conflit de registre ; réseau `optional()` → les joueurs console (Geyser/ViaProxy) peuvent toujours se connecter (ils ne voient simplement pas les vêtements).
 - WorldEdit est lu par réflexion : pas obligatoire, pas de dépendance de compilation.
 - Zones : `world/data/citizentailleur.dat`. Tenues : donnée attachée au joueur.
-- Rendu : un calque de modèle joueur légèrement gonflé par pièce (sous l'armure, au-dessus du calque extérieur du skin) ; masqué si le joueur est invisible.
+- Rendu vanilla : calque de modèle joueur légèrement gonflé par pièce (sous l'armure, au-dessus du calque extérieur du skin).
+- Rendu Epic Fight : calque animé distinct qui suit les matrices de l'armature Epic Fight.
 - Textures : générées par `paint/ClothingStyles.java` (format skin 64×64). Ajouter un modèle = ajouter une ligne + une méthode de dessin.
 - À installer sur le serveur **et** chez les joueurs (Citizen Updater).
