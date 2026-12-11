@@ -27,8 +27,10 @@ repositories {
 }
 
 dependencies {
-    // API Epic Fight facultative : aucune dépendance au lancement si le mod est absent.
-    compileOnly "maven.modrinth:vu3NZ5Ma:${epicfight_version}:api"
+    // Le JAR principal fournit les classes internes utilisées par le rendu.
+    // Le JAR API complémentaire est téléchargé par le workflow (non publié comme classifier Maven).
+    compileOnly "maven.modrinth:vu3NZ5Ma:${epicfight_version}"
+    compileOnly files('libs/epicfight-api.jar')
 }
 
 neoForge {
