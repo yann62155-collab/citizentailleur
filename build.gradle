@@ -12,6 +12,25 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
+}
+
+dependencies {
+    // API Epic Fight facultative : aucune dépendance au lancement si le mod est absent.
+    compileOnly "maven.modrinth:epic-fight:${epicfight_version}"
+}
+
 neoForge {
     // Version imposée : NeoForge 21.1.215 (Minecraft 1.21.1)
     version = '21.1.215'
