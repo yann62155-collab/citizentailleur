@@ -10,7 +10,9 @@ import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -50,6 +52,21 @@ public final class ClientEvents {
         }
 
         @SubscribeEvent
+        public static void onClientSetup(FMLClientSetupEvent event) {
+            if (!ModList.get().isLoaded("epicfight")) return;
+            event.enqueueWork(() -> {
+                try {
+                    // Isolate Epic Fight references in a class that is loaded only when Epic Fight is installed.
+                    Class<?> compat = Class.forName("fr.citizen.tailleur.compat.epicfight.EpicFightCompat");
+                    compat.getMethod("register").invoke(null);
+                    CitizenTailleur.LOGGER.info("[Citizen Tailleur] Compatibilité Epic Fight activée.");
+                } catch (ReflectiveOperationException | LinkageError error) {
+                    CitizenTailleur.LOGGER.error("[Citizen Tailleur] Impossible d'activer la compatibilité Epic Fight.", error);
+                }
+            });
+        }
+
+        @SubscribeEvent
         public static void onGuiLayers(RegisterGuiLayersEvent event) {
             event.registerAboveAll(CitizenTailleur.id("tailleur_hud"), TailleurHud::render);
         }
@@ -62,10 +79,8 @@ public final class ClientEvents {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player == null) return;
             while (CHANGER.consumeClick()) {
-                // La touche ne fait rien hors d'une zone de tailleur.
                 if (mc.screen == null && ClientState.inZone()) mc.setScreen(new WardrobeScreen());
             }
-            // Le joueur sort de la zone avec la garde-robe ouverte : on la ferme.
             if (mc.screen instanceof WardrobeScreen && !ClientState.inZone()) mc.setScreen(null);
         }
 
@@ -74,5 +89,4 @@ public final class ClientEvents {
             ClientState.reset();
         }
     }
-
 }
