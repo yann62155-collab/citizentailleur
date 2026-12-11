@@ -19,9 +19,7 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.javafmlmod.FMLJavaModLoadingContext;
 import fr.citizen.tailleur.CitizenTailleur;
 import yesman.epicfight.api.neoevent.PatchedRenderersEvent;
 import yesman.epicfight.api.utils.math.MathUtils;
@@ -38,11 +36,13 @@ import java.util.EnumMap;
  * patched renderer, so the regular CitizenTailleur RenderLayer is not enough.
  * This layer draws each garment part using the animated Epic Fight armature pose.
  */
-@EventBusSubscriber(modid = CitizenTailleur.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class EpicFightCompat {
     private EpicFightCompat() {}
 
-    @SubscribeEvent
+    public static void register() {
+        FMLJavaModLoadingContext.get().getModEventBus().addListener(EpicFightCompat::modifyPlayerRenderer);
+    }
+
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static void modifyPlayerRenderer(PatchedRenderersEvent.Modify event) {
         var renderer = event.get(EntityType.PLAYER);
