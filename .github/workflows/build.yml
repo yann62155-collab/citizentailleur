@@ -25,6 +25,11 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
+      - name: Download Epic Fight API
+        run: |
+          mkdir -p libs
+          curl -fL "https://cdn.modrinth.com/data/vu3NZ5Ma/versions/b0CMn91B/epicfight-21.14.4-mc1.21.1-neoforge-api.jar" -o libs/epicfight-api.jar
+
       - name: Compilation
         run: gradle build --no-daemon
 
