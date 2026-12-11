@@ -36,6 +36,6 @@ side = "SERVER"
 [[dependencies.citizentailleur]]
 modId = "epicfight"
 type = "optional"
-versionRange = "[21.0,)"
+versionRange = "[21.14.4,)"
 ordering = "AFTER"
 side = "BOTH"
