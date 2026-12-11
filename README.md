@@ -51,3 +51,8 @@ Hors zone, la touche K ne fait rien, et le serveur refuse tout changement (sauf 
 - Rendu Epic Fight : calque animé distinct qui suit les matrices de l'armature Epic Fight.
 - Textures : générées par `paint/ClothingStyles.java` (format skin 64×64). Ajouter un modèle = ajouter une ligne + une méthode de dessin.
 - À installer sur le serveur **et** chez les joueurs (Citizen Updater).
+
+
+### Compatibilité Epic Fight
+
+Pour Minecraft 1.21.1 / NeoForge 21.1.215, la compilation utilise l'API Epic Fight `21.14.1` (`maven.modrinth:vu3NZ5Ma:x070gTVk`). Les vêtements sont rendus sur les articulations animées du joueur.
